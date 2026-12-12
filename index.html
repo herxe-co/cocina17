@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cocina 17 Food &amp; Drink · Magangué</title>
+<meta name="description" content="Cocina 17 Food & Drink en Magangué: carta en línea, pedidos a domicilio y reservas por WhatsApp. Todos los días de 5:30 a 10:00 pm.">
+<meta name="theme-color" content="#00473c">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<!-- Vista previa al compartir el enlace (WhatsApp, Facebook, Instagram) -->
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:site_name" content="Cocina 17 Food &amp; Drink">
+<meta property="og:title" content="Cocina 17 Food &amp; Drink · Magangué">
+<meta property="og:description" content="Mira la carta, arma tu pedido y reserva tu mesa por WhatsApp. Todos los días de 5:30 a 10:00 pm.">
+<meta property="og:url" content="https://herxe-co.github.io/cocina17/">
+<meta property="og:image" content="https://herxe-co.github.io/cocina17/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cocina 17 Food &amp; Drink, Magangué">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500&family=Fraunces:ital,opsz,wght@1,9..144,200&family=Inter:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   Cocina 17 — sistema visual
+   Lienzo crema, verde bosque como estructura, lima solo para la acción
+   principal, fotografía como protagonista y botones en píldora.
+   ========================================================= */
+:root{
+  --forest:#00473c; --lime:#e6ff55; --sage:#d8e5d6; --sand:#e8dcc6;
+  --cream:#f4f3e7; --ink:#0e150e; --gray:#8c8c82; --slate:#555555;
+  --display:Outfit,ui-sans-serif,system-ui,sans-serif;
+  --accent:Fraunces,Georgia,serif;
+  --text:Inter,ui-sans-serif,system-ui,sans-serif;
+  --r-img:20px; --r-card:24px; --r-input:8px;
+  --shadow:rgba(14,21,14,.4) 3px 3px 32px -10px;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+@media(max-width:760px){html{scroll-padding-top:64px}}
+body{margin:0;background:var(--cream);color:var(--ink);font:400 16px/1.38 var(--text);letter-spacing:.017em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3{margin:0;font-weight:400}
+a{color:inherit;text-decoration:none}
+img{display:block;max-width:100%;height:auto}
+button{font:inherit;color:inherit;letter-spacing:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+.eyebrow{font:700 14px/1.2 var(--text);letter-spacing:.05em;text-transform:uppercase;color:var(--forest);margin:0 0 20px}
+.display{font-family:var(--display);font-weight:400;line-height:.85;letter-spacing:-.01em}
+h2.display{line-height:.95}
+.thin{font-family:var(--accent);font-style:italic;font-weight:200;letter-spacing:-.047em}
+:focus-visible{outline:2px solid var(--forest);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}html{scroll-behavior:auto}}
+
+/* Botones en píldora y enlaces con flecha */
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:16px 24px;border-radius:9999px;border:2px solid transparent;font:700 16px/1 var(--text);letter-spacing:.017em;cursor:pointer;transition:transform .15s,box-shadow .2s}
+.pill:hover{transform:translateY(-1px);box-shadow:var(--shadow)}
+.pill--lime{background:var(--lime);color:var(--ink)}
+.pill--line{background:transparent;border-color:var(--forest);color:var(--forest);padding:12px 20px;min-height:46px}
+.ghost{display:inline-flex;align-items:center;gap:6px;font-weight:700;background:none;border:0;padding:0;cursor:pointer;min-height:44px}
+.ghost:hover{text-decoration:underline;text-underline-offset:4px}
+.wa{width:16px;height:16px;fill:currentColor;flex:none}
+</style>
+</head>
+<body>
+
+<!-- ============ Navegación ============ -->
+<style>
+.nav{position:sticky;top:0;z-index:20;background:var(--cream);border-bottom:1px solid rgba(14,21,14,.08)}
+.nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:72px}
+.nav-links{display:flex;gap:28px}
+.nav-links a{font:700 14px var(--text);letter-spacing:.05em;text-transform:uppercase}
+.nav-links a:hover{color:var(--forest)}
+.logo{display:flex;align-items:center;gap:10px;font:700 24px/1 var(--text);letter-spacing:-.01em;color:var(--forest);justify-self:center}
+.logo-hat{width:30px;height:auto;fill:currentColor}
+.logo small{display:block;font-size:10px;letter-spacing:.2em;margin-top:4px}
+.nav .pill{justify-self:end}
+@media(max-width:900px){.nav-links{display:none}.nav .wrap{grid-template-columns:auto 1fr}.logo{justify-self:start}}
+@media(max-width:760px){.nav .wrap{grid-template-columns:auto 1fr;height:64px}.nav-links{display:none}.logo{justify-self:start}}
+</style>
+<header class="nav">
+  <div class="wrap">
+    <nav class="nav-links" aria-label="Secciones"><a href="#carta">Carta</a><a href="#reservas">Reservas</a><a href="#ubicacion">Ubicación</a></nav>
+    <a class="logo" href="#inicio"><svg class="logo-hat" viewBox="0 0 64 56" aria-hidden="true"><circle cx="18" cy="20" r="12"/><circle cx="32" cy="13" r="13"/><circle cx="46" cy="20" r="12"/><rect x="14" y="20" width="36" height="20" rx="3"/><rect x="14" y="44" width="36" height="9" rx="2"/></svg><span>Cocina 17<small>FOOD &amp; DRINK</small></span></a>
+    <a class="pill pill--line" href="#carta">PEDIR</a>
+  </div>
+</header>
+
+<!-- ============ Hero: foto a todo lo ancho, marca al centro ============ -->
+<style>
+.hero{position:relative;min-height:min(calc(100svh - 64px),820px);display:grid;place-items:center;text-align:center;color:var(--cream);overflow:hidden;isolation:isolate}
+.hero > img{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:35% 60%;background:#2b2a22}
+/* velo oscuro para que el texto se lea sobre cualquier foto */
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse at center,rgba(14,21,14,.55) 0%,rgba(14,21,14,.72) 70%),linear-gradient(180deg,rgba(14,21,14,.35),rgba(14,21,14,.6))}
+.hero-in{display:flex;flex-direction:column;align-items:center;padding:96px 20px 120px}
+.hat{width:clamp(64px,9vw,88px);height:auto;fill:var(--cream);margin-bottom:18px}
+.hero h1{font-size:clamp(64px,11vw,128px);line-height:.85}
+.hero h1 small{display:block;font:700 clamp(12px,1.4vw,14px)/1 var(--text);letter-spacing:.3em;margin-top:14px;color:var(--lime)}
+.rule{display:flex;align-items:center;gap:14px;margin:28px 0 32px;font:700 14px var(--text);letter-spacing:.05em;text-transform:uppercase}
+.rule::before,.rule::after{content:"";width:36px;height:1px;background:rgba(244,243,231,.6)}
+.hero-cta{display:flex;flex-wrap:wrap;justify-content:center;gap:12px}
+.pill--glass{border-color:var(--cream);color:var(--cream);background:rgba(244,243,231,.08);backdrop-filter:blur(4px)}
+.pill--glass:hover{background:var(--cream);color:var(--ink)}
+.status{margin-top:28px;font-size:14px;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 18px;color:rgba(244,243,231,.85)}
+.status .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--lime);margin-right:6px;vertical-align:1px}
+.scroll{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:rgba(244,243,231,.75);display:flex;flex-direction:column;align-items:center;gap:6px}
+.scroll::after{content:"";width:1px;height:28px;background:rgba(244,243,231,.6)}
+.credit{position:absolute;right:16px;bottom:14px;font-size:11px;color:rgba(244,243,231,.6)}
+@media(max-width:560px){
+  .hero-cta{flex-direction:column;width:100%;max-width:320px}
+  .hero-cta .pill{width:100%}
+  .scroll{display:none}
+}
+</style>
+<section class="hero" id="inicio">
+  <img src="https://images.unsplash.com/photo-1624384081876-152eca2583b1?w=1800&q=80&auto=format" alt="" fetchpriority="high">
+  <div class="hero-in">
+    <svg class="hat" viewBox="0 0 64 56" role="img" aria-label="Gorro de chef de Cocina 17"><circle cx="18" cy="20" r="12"/><circle cx="32" cy="13" r="13"/><circle cx="46" cy="20" r="12"/><rect x="14" y="20" width="36" height="20" rx="3"/><rect x="14" y="44" width="36" height="9" rx="2"/></svg>
+    <h1 class="display">Cocina 17<small>FOOD &amp; DRINK</small></h1>
+    <p class="rule">Magangué · Bolívar</p>
+    <div class="hero-cta">
+      <a class="pill pill--lime" href="#carta">Ver la carta y pedir</a>
+      <a class="pill pill--line pill--glass" href="#reservas">Reservar mesa</a>
+    </div>
+    <p class="status" id="status"><span><span class="dot" aria-hidden="true"></span><span id="openTxt">Todos los días · 5:30 – 10:00 pm</span></span><span>4,4 ★ en Google</span></p>
+  </div>
+  <a class="scroll" href="#carta" aria-label="Bajar a la carta">Carta</a>
+  <span class="credit">Foto referencial</span>
+</section>
+
+<!-- ============ Franja de datos ============ -->
+<style>
+.facts{background:var(--sage);padding:40px 0}
+.facts .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.facts b{display:block;font:700 14px var(--text);letter-spacing:.05em;text-transform:uppercase;color:var(--forest);margin-bottom:8px}
+.facts span{font:400 clamp(24px,3vw,40px)/.95 var(--display)}
+.facts small{display:block;font-size:14px;margin-top:8px;color:var(--slate)}
+@media(max-width:640px){
+  .facts{padding:22px 0}
+  .facts .wrap{gap:0}
+  .facts .wrap>div{padding:0 10px}
+  .facts .wrap>div:first-child{padding-left:0}
+  .facts .wrap>div+div{border-left:1px solid rgba(0,71,60,.18)}
+  .facts b{font-size:11px;margin-bottom:6px}
+  .facts span{font-size:clamp(14px,4.1vw,18px);line-height:1.05;white-space:nowrap}
+  .facts small{font-size:12px;margin-top:4px}
+}
+</style>
+<section class="facts" aria-label="Datos del restaurante">
+  <div class="wrap">
+    <div><b>Horario</b><span>5:30 – 10:00 pm</span><small>Todos los días</small></div>
+    <div><b>Google</b><span>4,4 ★</span><small>159 reseñas</small></div>
+    <div><b>Domicilios</b><span>Magangué</span><small>Por WhatsApp</small></div>
+  </div>
+</section>
+
+<!-- ============ Carta ============ -->
+<style>
+.menu{padding:80px 0 120px}
+.menu-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px;margin-bottom:32px}
+.menu-top h2{font-size:clamp(52px,7vw,80px)}
+.menu-top p{margin:0;font-size:14px;color:var(--slate)}
+.tabs{position:sticky;top:72px;z-index:10;background:var(--cream);display:flex;gap:40px;overflow-x:auto;scrollbar-width:none;margin:0 -20px 40px;padding:14px 20px 18px}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;position:relative;background:none;border:0;padding:0;font:400 clamp(26px,3.2vw,40px)/1 var(--display);letter-spacing:0;color:var(--ink);opacity:.45;cursor:pointer;min-height:44px}
+.tabs button:hover{opacity:.8}
+.tabs button[aria-pressed=true]{opacity:1}
+.tabs button[aria-pressed=true]::after{content:"";position:absolute;left:50%;bottom:-8px;width:6px;height:6px;border-radius:50%;background:var(--forest);transform:translateX(-50%)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 24px}
+.card{display:flex;flex-direction:column}
+.card .ph{position:relative}
+.card img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:var(--r-img);background:var(--sand)}
+.tag{display:none}
+.badge{position:absolute;top:14px;left:14px;background:var(--lime);font:700 12px var(--text);letter-spacing:.05em;text-transform:uppercase;padding:4px 12px;border-radius:20px}
+.card .body{padding:24px 4px 0;display:flex;flex-direction:column;gap:8px;flex:1}
+.card h3{font:700 20px/1.2 var(--text);letter-spacing:.03em}
+.card p{margin:0;line-height:1.25;flex:1}
+.card .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px}
+.price{font-size:14px;color:var(--slate)}
+.add{flex:none;min-height:42px;padding:0 18px;border-radius:9999px;border:2px solid var(--forest);background:transparent;color:var(--forest);font:700 14px var(--text);cursor:pointer;transition:background .2s,color .2s}
+.add:hover{background:var(--forest);color:var(--cream)}
+.qty{flex:none;display:flex;align-items:center;gap:4px;background:var(--forest);color:var(--cream);border-radius:9999px;padding:4px}
+.qty button{width:38px;height:38px;border-radius:50%;border:0;background:transparent;font-size:18px;font-weight:700;cursor:pointer}
+.qty button:hover{background:rgba(255,255,255,.12)}
+.qty span{min-width:20px;text-align:center;font-weight:700}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){
+  .menu{padding:56px 0 80px}
+  .menu-top{margin-bottom:8px}
+  .tabs{top:64px;gap:24px;margin-bottom:8px;padding:12px 20px 16px;-webkit-mask:linear-gradient(90deg,#000 85%,transparent);mask:linear-gradient(90deg,#000 85%,transparent)}
+  .tabs button{font-size:20px;min-height:36px}
+  /* en celular la carta es una lista: foto pequeña + texto, sin scroll infinito */
+  .grid{grid-template-columns:minmax(0,1fr);gap:0}
+  .card{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;padding:18px 0;border-bottom:1px solid rgba(14,21,14,.1)}
+  .card img{border-radius:16px}
+  .badge{display:none}
+  .tag{display:inline-block;align-self:start;background:var(--lime);font:700 10px var(--text);letter-spacing:.05em;text-transform:uppercase;padding:3px 8px;border-radius:20px}
+  .card .body{padding:0;gap:4px}
+  .card h3{font-size:16px;letter-spacing:.01em}
+  .card p{font-size:14px;color:var(--slate);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .card .foot{margin-top:6px}
+  .price{font-size:13px}
+  .add{min-height:40px;padding:0 14px;font-size:13px}
+  .qty button{width:34px;height:34px}
+}
+</style>
+<section class="menu" id="carta">
+  <div class="wrap">
+    <div class="menu-top">
+      <h2 class="display">La carta</h2>
+      <p>Muestra de carta · Fotos referenciales y precios por confirmar con el restaurante.</p>
+    </div>
+    <div class="tabs" id="tabs" role="toolbar" aria-label="Categorías"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<!-- ============ Reservas (sección dividida) ============ -->
+<style>
+.book{background:var(--sage);padding:120px 0}
+.book .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:start}
+.book h2{font-size:clamp(48px,6vw,70px);margin-bottom:24px}
+.book h2 .thin{display:block;font-size:.75em;color:var(--forest);line-height:1.05}
+.book dl{margin:32px 0 0;display:grid;gap:20px}
+.book dt{font:700 18px var(--text);letter-spacing:.03em}
+.book dd{margin:4px 0 0}
+.form{background:var(--cream);border-radius:var(--r-card);padding:32px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;box-shadow:var(--shadow)}
+.form .full{grid-column:1/-1}
+label{display:grid;gap:6px;font:700 14px var(--text);letter-spacing:.01em}
+input,select,textarea{width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--gray);border-radius:var(--r-input);background:#fff;color:var(--ink);font:400 16px var(--text)}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--forest);box-shadow:0 0 0 1px var(--forest)}
+textarea{min-height:84px;resize:vertical}
+.err{grid-column:1/-1;margin:0;min-height:1.2em;font-size:14px;font-weight:700;color:#9b2c1f}
+.form .pill{grid-column:1/-1;white-space:nowrap}
+@media(max-width:860px){.book{padding:72px 0}.book .wrap{grid-template-columns:minmax(0,1fr);gap:32px}}
+@media(max-width:560px){
+  .book{padding:56px 0}
+  .book h2{font-size:44px;margin-bottom:16px}
+  .book dl{gap:0;margin-top:20px;background:rgba(244,243,231,.6);border-radius:16px;padding:4px 16px}
+  .book dl>div{display:flex;justify-content:space-between;gap:12px;padding:12px 0}
+  .book dl>div+div{border-top:1px solid rgba(0,71,60,.12)}
+  .book dt{font-size:14px}.book dd{margin:0;font-size:14px;text-align:right;color:var(--slate)}
+  .form{padding:20px;gap:14px}
+  .form .date,.form .occ{grid-column:1/-1}
+}
+</style>
+<section class="book" id="reservas">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow">Reservas</p>
+      <h2 class="display">Aparta tu mesa<span class="thin">y nosotros ponemos el resto.</span></h2>
+      <p>Para un cumpleaños, una cena en pareja o una salida con amigos. Completa los datos y te abrimos el mensaje listo en WhatsApp.</p>
+      <dl>
+        <div><dt>Horario</dt><dd>5:30 – 10:00 pm</dd></div>
+        <div><dt>Grupos</dt><dd>De 1 a 12 personas</dd></div>
+        <div><dt>Confirmación</dt><dd>Te confirmamos por WhatsApp</dd></div>
+      </dl>
+    </div>
+    <form class="form" id="resForm" novalidate>
+      <label class="full">Nombre<input id="rName" autocomplete="name" placeholder="¿A nombre de quién?"></label>
+      <label class="date">Fecha<input id="rDate" type="date"></label>
+      <label>Hora<select id="rTime"></select></label>
+      <label>Personas<select id="rPeople"></select></label>
+      <label class="occ">Ocasión<select id="rWhy"><option>Sin ocasión especial</option><option>Cumpleaños</option><option>Aniversario</option><option>Reunión de trabajo</option><option>Otra</option></select></label>
+      <label class="full">Nota (opcional)<textarea id="rNote" placeholder="Ej.: silla para niño, mesa afuera"></textarea></label>
+      <p class="err" id="rErr" role="alert"></p>
+      <button class="pill pill--lime" type="submit">
+        <svg class="wa" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.2 2.2 2.2 0 0 0 .1-1.2c0-.1-.2-.2-.5-.3z"/></svg>
+        Reservar por WhatsApp
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- ============ Ubicación ============ -->
+<style>
+.where{background:var(--sand);padding:80px 0 100px}
+.where h2{font-size:clamp(44px,6vw,70px);margin-bottom:48px}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
+.cols b{display:block;font:700 14px var(--text);letter-spacing:.05em;text-transform:uppercase;color:var(--forest);margin-bottom:12px}
+.cols strong{display:block;font:400 clamp(26px,2.6vw,40px)/.95 var(--display);margin-bottom:10px}
+.cols p{margin:0 0 8px}
+@media(max-width:760px){
+  .where{padding:56px 0 64px}
+  .where h2{margin-bottom:28px}
+  .cols{grid-template-columns:minmax(0,1fr);gap:0}
+  .cols>div{padding:20px 0;border-top:1px solid rgba(14,21,14,.14)}
+  .cols strong{font-size:28px}
+  .cols p{font-size:14px;margin-bottom:2px}
+}
+@media(max-width:760px){footer .wrap{flex-direction:column;align-items:flex-start;text-align:left;gap:10px}footer .logo{align-self:flex-start}}
+footer{background:var(--forest);color:var(--cream);padding:40px 0 112px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+footer .logo{color:var(--cream);justify-self:start}
+footer a:hover{text-decoration:underline}
+</style>
+<section class="where" id="ubicacion">
+  <div class="wrap">
+    <p class="eyebrow">Ubicación</p>
+    <h2 class="display">Te esperamos en Magangué</h2>
+    <div class="cols">
+      <div><b>Dirección</b><strong>Cl. 16 #11a-86</strong><p>Magangué, Bolívar</p><a class="ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Cocina+17+food+%26+drink+Magangu%C3%A9" target="_blank" rel="noopener">Cómo llegar →</a></div>
+      <div><b>Horario</b><strong>5:30 – 10:00 pm</strong><p>Todos los días</p><a class="ghost" href="#reservas">Reservar mesa →</a></div>
+      <div><b>Reservas y domicilios</b><strong>305 476 7574</strong><p>Te atendemos por WhatsApp</p><a class="ghost" href="https://wa.me/573054767574" target="_blank" rel="noopener">Escribir por WhatsApp →</a></div>
+    </div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <a class="logo" href="#inicio"><svg class="logo-hat" viewBox="0 0 64 56" aria-hidden="true"><circle cx="18" cy="20" r="12"/><circle cx="32" cy="13" r="13"/><circle cx="46" cy="20" r="12"/><rect x="14" y="20" width="36" height="20" rx="3"/><rect x="14" y="44" width="36" height="9" rx="2"/></svg><span>Cocina 17<small>FOOD &amp; DRINK</small></span></a>
+    <span>© Cocina 17 Food &amp; Drink · Magangué · <a href="https://www.instagram.com/cocina17magangue/" target="_blank" rel="noopener">@cocina17magangue</a></span>
+    <span>Diseño y desarrollo: <a href="https://herxe-co.github.io" target="_blank" rel="noopener">HERXE</a></span>
+  </div>
+</footer>
+
+<!-- ============ Barra y panel del pedido ============ -->
+<style>
+.bar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));z-index:30;width:min(540px,calc(100% - 24px));transform:translate(-50%,calc(100% + 24px));visibility:hidden;display:flex;align-items:center;gap:12px;background:var(--forest);color:var(--cream);border-radius:9999px;padding:6px 6px 6px 22px;box-shadow:var(--shadow);transition:transform .25s,visibility .25s}
+.bar.on{transform:translate(-50%,0);visibility:visible}
+.bar span{flex:1;font-weight:700;font-size:15px}
+.bar .pill{min-height:46px;padding:12px 20px;font-size:15px}
+.sheet{position:fixed;inset:0;z-index:40;background:rgba(14,21,14,.45);display:none;align-items:flex-end;justify-content:center}
+.sheet.on{display:flex}
+.panel{background:var(--cream);width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:var(--r-card) var(--r-card) 0 0;padding:28px 24px}
+.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.panel-head h3{font:400 40px/.85 var(--display)}
+.x{width:44px;height:44px;border-radius:50%;border:2px solid var(--forest);background:none;color:var(--forest);font-size:20px;cursor:pointer}
+.lines{list-style:none;margin:0 0 16px;padding:0}
+.lines li{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 0;border-bottom:1px solid rgba(14,21,14,.12);font-weight:700}
+.total{display:flex;justify-content:space-between;margin:0 0 20px;color:var(--slate)}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg button{min-height:46px;border-radius:9999px;border:2px solid var(--forest);background:transparent;color:var(--forest);font-weight:700;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--forest);color:var(--cream)}
+.panel .form{background:none;box-shadow:none;padding:0;grid-template-columns:minmax(0,1fr)}
+@media(min-width:760px){.sheet{align-items:center}.panel{border-radius:var(--r-card)}}
+</style>
+<div class="bar" id="bar" aria-live="polite"><span id="barTxt">0 productos</span><button class="pill pill--lime" type="button" id="openCart">Ver pedido</button></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+  <div class="panel">
+    <div class="panel-head"><h3 id="cartTitle">Tu pedido</h3><button class="x" id="closeCart" type="button" aria-label="Cerrar">×</button></div>
+    <ul class="lines" id="lines"></ul>
+    <p class="total"><span>Total</span><span id="total">Por confirmar</span></p>
+    <form class="form" id="ordForm" novalidate>
+      <div class="seg" role="group" aria-label="Tipo de pedido"><button type="button" id="mDom" aria-pressed="true">Domicilio</button><button type="button" id="mRec" aria-pressed="false">Recoger en el local</button></div>
+      <label>Nombre<input id="oName" autocomplete="name"></label>
+      <label id="addrWrap">Dirección y barrio<input id="oAddr" autocomplete="street-address" placeholder="Ej.: Cra 5 # 10-20, barrio Centro"></label>
+      <label>Forma de pago<select id="oPay"><option>Efectivo</option><option>Transferencia</option></select></label>
+      <label>Nota (opcional)<textarea id="oNote" placeholder="Ej.: sin cebolla, salsas aparte"></textarea></label>
+      <p class="err" id="oErr" role="alert"></p>
+      <button class="pill pill--lime" type="submit">Enviar pedido por WhatsApp</button>
+    </form>
+  </div>
+</div>
+
+<script>
+{
+/* ---------- Datos: edita aquí la carta ----------
+   p = precio en pesos (0 = por confirmar) · img = id de la foto o ruta de la foto real */
+const WHATSAPP = '573054767574';
+const photo = id => id.startsWith('photo-') ? `https://images.unsplash.com/${id}?w=700&h=700&fit=crop&q=75&auto=format` : id;
+const MENU = [
+  { id:'churrasco',  cat:'Carnes',     n:'Churrasco en salsa chimichurri', tag:'Más pedido', p:0, img:'photo-1624384081876-152eca2583b1', d:'Corte a la parrilla bañado en chimichurri, con patacón maduro, ensalada fresca y bollo o papas a la francesa.' },
+  { id:'pechuga',    cat:'Carnes',     n:'Pechuga gratinada',              tag:'',           p:0, img:'photo-1762631383362-bad467f94a8d', d:'Pechuga a la plancha cubierta de queso gratinado, con papas a la francesa.' },
+  { id:'vaquero',    cat:'Combinados', n:'Vaquero combinado',              tag:'',           p:0, img:'photo-1678684279246-96e6afb970f2', d:'Un poco de todo: carne, pollo, chorizo y papas. Para cuando no sabes qué pedir.' },
+  { id:'desgranado', cat:'Combinados', n:'Desgranado combinado',           tag:'Clásico',    p:0, img:'photo-1762284513031-3d7ad15562bc', d:'Pollo, chorizo, butifarra, papa ripio, queso y salsas de la casa, con bollo o papas.' },
+  { id:'pastas',     cat:'Pastas',     n:'Pastas con pollo y champiñón',   tag:'',           p:0, img:'photo-1724116382285-f4fcbe27f6a1', d:'En salsa de queso parmesano, con pollo, champiñones frescos y pan tostado.' },
+  { id:'especial',   cat:'Sándwiches y hamburguesas', n:'El especial de la casa', tag:'De la casa', p:0, img:'photo-1647505794572-0a6d945d664d', d:'Pan prensado y crujiente, jamón, queso fundido y las salsas de la casa.' },
+  { id:'escoces',    cat:'Sándwiches y hamburguesas', n:'Hamburguesa escocesa',   tag:'',           p:0, img:'photo-1551782450-a2132b4ba21d', d:'Carne a la parrilla bien cargada de queso. Acompañada de papas y gaseosa.' },
+  { id:'limonada',   cat:'Bebidas',    n:'Limonada natural',               tag:'',           p:0, img:'photo-1651993737174-6890c1daef5b', d:'Hecha al momento con limón fresco y bien fría.' },
+  { id:'gaseosa',    cat:'Bebidas',    n:'Gaseosa',                        tag:'',           p:0, img:'photo-1581636625402-29b2a704ef13', d:'Personal, bien fría. Pregunta por los sabores disponibles.' }
+];
+
+const $ = s => document.querySelector(s);
+const money = v => '$' + v.toLocaleString('es-CO');
+const cats = ['Todo', ...new Set(MENU.map(x => x.cat))];
+const cart = {};
+let cat = 'Todo', mode = 'Domicilio';
+
+const openWA = text => {
+  const a = document.createElement('a');
+  a.href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`;
+  a.target = '_blank'; a.rel = 'noopener';
+  document.body.append(a); a.click(); a.remove();
+};
+const control = (id, q) => q
+  ? `<div class="qty"><button type="button" data-minus="${id}" aria-label="Quitar uno">−</button><span>${q}</span><button type="button" data-plus="${id}" aria-label="Agregar uno">+</button></div>`
+  : `<button type="button" class="add" data-plus="${id}" aria-label="Agregar ${MENU.find(m => m.id === id).n}">+ Agregar</button>`;
+
+/* ---------- Carta ---------- */
+const drawTabs = () => { $('#tabs').innerHTML = cats.map(c => `<button type="button" data-cat="${c}" aria-pressed="${c === cat}">${c}</button>`).join(''); };
+const drawGrid = () => {
+  $('#grid').innerHTML = MENU.filter(x => cat === 'Todo' || x.cat === cat).map(x => `
+    <article class="card">
+      <div class="ph">${x.tag ? `<span class="badge">${x.tag}</span>` : ''}<img src="${photo(x.img)}" alt="${x.n}" loading="lazy" width="700" height="700"></div>
+      <div class="body">
+        ${x.tag ? `<span class="tag">${x.tag}</span>` : ''}
+        <h3>${x.n}</h3>
+        <p>${x.d}</p>
+        <div class="foot"><span class="price">${x.p ? money(x.p) : 'Por confirmar'}</span>${control(x.id, cart[x.id] || 0)}</div>
+      </div>
+    </article>`).join('');
+};
+
+/* ---------- Pedido ---------- */
+const lines = () => MENU.filter(x => cart[x.id]).map(x => ({ ...x, q: cart[x.id] }));
+const drawCart = () => {
+  const l = lines(), n = l.reduce((a, x) => a + x.q, 0);
+  $('#bar').classList.toggle('on', n > 0);
+  $('#barTxt').textContent = `${n} ${n === 1 ? 'producto' : 'productos'} en tu pedido`;
+  $('#lines').innerHTML = l.map(x => `<li><span>${x.n}</span>${control(x.id, x.q)}</li>`).join('');
+  $('#total').textContent = l.length && l.every(x => x.p) ? money(l.reduce((a, x) => a + x.q * x.p, 0)) : 'Por confirmar';
+};
+const refresh = () => { drawGrid(); drawCart(); };
+
+const sheet = $('#sheet');
+const closeSheet = () => { if (sheet.classList.contains('on')) { sheet.classList.remove('on'); $('#openCart').focus(); } };
+document.addEventListener('click', e => {
+  const plus = e.target.closest('[data-plus]'), minus = e.target.closest('[data-minus]'), tab = e.target.closest('[data-cat]');
+  if (plus) { const k = plus.dataset.plus; cart[k] = (cart[k] || 0) + 1; refresh(); }
+  if (minus) { const k = minus.dataset.minus; if (--cart[k] <= 0) delete cart[k]; refresh(); if (!lines().length) closeSheet(); }
+  if (tab) { cat = tab.dataset.cat; drawTabs(); drawGrid(); }
+});
+$('#openCart').onclick = () => { sheet.classList.add('on'); $('#closeCart').focus(); };
+$('#closeCart').onclick = closeSheet;
+sheet.onclick = e => { if (e.target === sheet) closeSheet(); };
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+
+const setMode = m => {
+  mode = m;
+  $('#mDom').setAttribute('aria-pressed', m === 'Domicilio');
+  $('#mRec').setAttribute('aria-pressed', m !== 'Domicilio');
+  $('#addrWrap').style.display = m === 'Domicilio' ? '' : 'none';
+};
+$('#mDom').onclick = () => setMode('Domicilio');
+$('#mRec').onclick = () => setMode('Recoger');
+
+$('#ordForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('#oName').value.trim(), addr = $('#oAddr').value.trim(), note = $('#oNote').value.trim(), err = $('#oErr');
+  if (!lines().length) { err.textContent = 'Agrega al menos un plato.'; return; }
+  if (!name) { err.textContent = 'Escribe tu nombre.'; $('#oName').focus(); return; }
+  if (mode === 'Domicilio' && !addr) { err.textContent = 'Escribe la dirección para el domicilio.'; $('#oAddr').focus(); return; }
+  err.textContent = '';
+  openWA([
+    'Hola Cocina 17, quiero hacer un pedido:',
+    ...lines().map(x => `• ${x.q} x ${x.n}`),
+    '',
+    `Nombre: ${name}`,
+    mode === 'Domicilio' ? `Domicilio a: ${addr}` : 'Paso a recogerlo al local',
+    `Pago: ${$('#oPay').value}`,
+    ...(note ? [`Nota: ${note}`] : [])
+  ].join('\n'));
+});
+
+/* ---------- Reservas ---------- */
+const tSel = $('#rTime');
+for (let m = 17 * 60 + 30; m <= 21 * 60 + 30; m += 30) {
+  const h = Math.floor(m / 60), mm = m % 60;
+  tSel.add(new Option(`${h - 12}:${mm ? '30' : '00'} pm`));
+}
+for (let i = 1; i <= 12; i++) $('#rPeople').add(new Option(`${i} ${i === 1 ? 'persona' : 'personas'}`, i));
+$('#rPeople').value = '2';
+const d = new Date(), pad = n => String(n).padStart(2, '0');
+const today = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+$('#rDate').min = today; $('#rDate').value = today;
+
+$('#resForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = $('#rName').value.trim(), note = $('#rNote').value.trim(), err = $('#rErr');
+  if (!name) { err.textContent = 'Escribe tu nombre.'; $('#rName').focus(); return; }
+  if (!$('#rDate').value) { err.textContent = 'Elige la fecha.'; return; }
+  err.textContent = '';
+  const [y, mo, da] = $('#rDate').value.split('-');
+  openWA([
+    'Hola Cocina 17, quiero reservar una mesa:',
+    `Nombre: ${name}`, `Fecha: ${da}/${mo}/${y}`, `Hora: ${tSel.value}`,
+    `Personas: ${$('#rPeople').value}`, `Ocasión: ${$('#rWhy').value}`,
+    ...(note ? [`Nota: ${note}`] : [])
+  ].join('\n'));
+});
+
+/* ---------- Estado de apertura (hora de Colombia) ---------- */
+const now = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Bogota' }));
+const mins = now.getHours() * 60 + now.getMinutes();
+const isOpen = mins >= 17 * 60 + 30 && mins < 22 * 60;
+$('#openTxt').textContent = isOpen ? 'Abierto ahora · hasta las 10:00 pm' : (mins < 17 * 60 + 30 ? 'Hoy abrimos a las 5:30 pm' : 'Mañana abrimos a las 5:30 pm');
+$('#status .dot').style.background = isOpen ? 'var(--lime)' : 'rgba(244,243,231,.5)';
+
+drawTabs(); refresh();
+}
+</script>
+</body>
+</html>
